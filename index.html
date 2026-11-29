@@ -44,6 +44,36 @@
 .vsel{width:100%;padding:13px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:1rem;font-family:inherit}
 .vhint{color:var(--muted);font-size:.9rem;margin:0 0 12px}
 #sec-route{background:var(--sec-route-bg)}
+#sec-today{background:var(--sec-review-bg)}
+.today-stat{color:var(--muted)!important;font-size:.92rem!important;margin:-4px 0 4px!important}
+.bigact{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;border:none;border-radius:16px;background:var(--blue);color:var(--blue-ink);padding:14px 16px;margin-top:12px;text-align:left;cursor:pointer;font:inherit;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.bigact .ba-t{font-weight:700;font-size:1.14rem}
+.bigact .ba-s{font-size:.9rem;opacity:.92;line-height:1.4}
+.bigact.alt{background:var(--green);color:#fff}
+.bigact:disabled{opacity:.55;cursor:default}
+.bigact:active:not(:disabled){filter:brightness(.92)}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.rhead h2{margin:0}
+.rhead .txtbtn{color:var(--blue);font-weight:600;text-decoration:none;font-size:.94rem}
+.hint{color:var(--muted)!important;font-size:.9rem!important;margin:6px 0 14px!important;line-height:1.5!important}
+.selbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barh,56px));z-index:17;background:var(--surface);padding-top:10px;padding-bottom:8px;box-shadow:0 10px 16px -10px var(--shadow);border-bottom:2px solid var(--blue)}
+.sb-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sb-top span{flex:1;font-weight:600;font-size:.92rem;line-height:1.35}
+.sb-top .txtbtn{flex:none}
+.sb-acts{display:flex;gap:8px}.sb-acts .btn{flex:1;padding:12px 4px;font-size:1rem;border-radius:12px;min-width:0}
+.sb-acts .btn[data-act=anki]{background:var(--green);color:#fff}.sb-acts .btn[data-act=fill]{background:var(--purple);color:#fff}
+.sb-opt{border:none;background:none;color:var(--blue);font:inherit;font-size:.86rem;font-weight:600;padding:8px 0 2px;cursor:pointer;text-align:left;width:100%}
+.sb-opt span{color:var(--muted);font-weight:400}
+.sb-opts{padding-top:6px;display:flex;flex-direction:column;gap:6px}
+.optrow{display:flex;align-items:center;gap:10px;font-size:.9rem}.optrow span{flex:1}.optrow .seg{margin:0;flex:none}.optrow .seg button{padding:7px 12px}
+.tgl{display:flex;align-items:center;gap:10px;border:none;background:none;font:inherit;font-size:.9rem;color:var(--ink);padding:5px 0;cursor:pointer;text-align:left}
+.rcb{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px -6px -8px -8px;cursor:pointer}
+.rt-row.part{cursor:pointer;-webkit-user-select:none;user-select:none}
+#route .rt-row.cur{border:1px solid var(--line);background:var(--surface)}
+#route .rt-row.sel{border:2px solid var(--blue);background:var(--soft-blue)}
+.optrow .seg button{white-space:nowrap}
+.rt-cnt{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.due{font-size:.74rem;font-weight:700;color:var(--green);white-space:nowrap}
+.fopt .cl{flex-direction:column;align-items:flex-start!important;gap:2px!important}
+.fopt .cl b{font-size:1rem}.fopt .cl em{font-style:normal;color:var(--muted);font-size:.86rem}
 #sec-review{background:var(--sec-review-bg)}
 .soon h2{margin-bottom:8px}
 .soon p{color:var(--muted);margin:0 auto}
@@ -281,41 +311,33 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
     </div>
     <div class="ctabs pad" id="ctabs" role="tablist"><button data-c="basic" role="tab">Giao tiếp cơ bản</button><button data-c="l1" role="tab">Level 1</button><button data-c="l2" role="tab">Level 2</button></div>
 
-    <div class="sec pad" id="sec-course">
-      <h2 id="c-title">Giao tiếp với bệnh nhân — Cơ bản</h2>
-      <p id="c-desc">Luyện nói chuyện với bệnh nhân bằng tiếng Anh đơn giản: chào hỏi, hỏi triệu chứng và cơn đau, hỏi tiền sử và thuốc, khám bệnh, giải thích bước tiếp theo và dặn dò. Phù hợp người mới bắt đầu.</p>
-
-      <span class="label">Tiến độ của bạn</span>
-      <div class="tiles">
-        <div class="tile"><span class="l ic-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><span style="color:var(--ink)">Đã học</span></span><span class="v" id="t-learned">0</span></div>
-        <div class="tile"><span class="l ic-amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span style="color:var(--ink)">Đang học</span></span><span class="v" id="t-learning">0</span></div>
-        <div class="tile"><span class="l ic-purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg><span style="color:var(--ink)">Độ chính xác</span></span><span class="v" id="t-acc">0%</span></div>
-        <div class="tile"><span class="l ic-gray"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span style="color:var(--ink)">Chưa mở</span></span><span class="v" id="t-unopened">120</span></div>
+    <div class="selbar pad" id="selbar" hidden>
+      <div class="sb-top"><span id="sb-info"></span><button class="txtbtn" id="sb-clr">Bỏ chọn</button></div>
+      <div class="sb-acts"><button class="btn" data-act="learn">Học mới</button><button class="btn" data-act="anki">Thẻ Anki</button><button class="btn" data-act="fill">Điền từ</button></div>
+      <button class="sb-opt" id="sb-opt" aria-expanded="false">Tùy chọn <span id="sb-optsum"></span></button>
+      <div class="sb-opts" id="sb-opts" hidden>
+        <div class="optrow"><span>Học mới: số mục mỗi lượt</span><div class="seg" id="o-size"><button data-n="10">10</button><button data-n="20">20</button><button data-n="all">Tất cả</button></div></div>
+        <button class="tgl" id="o-redo"><i class="cb"></i>Học mới gồm cả mục đã học</button>
+        <button class="tgl" id="o-known"><i class="cb"></i>Thẻ Anki gồm cả thẻ đã thuộc</button>
       </div>
+    </div>
+
+    <div class="sec pad" id="sec-today">
+      <h2 id="c-title">Giao tiếp với bệnh nhân — Cơ bản</h2>
+      <p class="today-stat" id="today-stat"></p>
+      <button class="bigact" id="go-next"><span class="ba-t">Học tiếp</span><span class="ba-s" id="go-next-s"></span></button>
+      <button class="bigact alt" id="go-due"><span class="ba-t">Ôn thẻ Anki đến hạn</span><span class="ba-s" id="go-due-s"></span></button>
     </div>
 
     <div class="sec pad soon" id="sec-soon" hidden>
       <h2>Level 2 sắp có</h2>
-      <p>Nội dung Level 2 chưa được thêm. Khi có bài giảng mới, anh gửi lên là em đưa vào tab này.</p>
+      <p>Nội dung chưa được thêm.</p>
     </div>
 
     <div class="sec pad" id="sec-route">
-      <h2>Lộ trình các phần</h2>
-      <p class="srs-intro" id="route-now"></p>
-      <div class="cta-stick" id="cta-home"><button class="btn" id="start">Chọn và bắt đầu đào tạo</button></div>
+      <div class="rhead"><h2>Chọn nội dung</h2><button class="txtbtn" id="sel-all">Chọn tất cả</button></div>
+      <p class="hint">Tích ô vuông để chọn một hoặc nhiều Unit/phần, rồi bấm Học mới, Thẻ Anki hoặc Điền từ ở thanh trên cùng. Bấm vào tên Unit để mở các phần bên trong.</p>
       <div class="route" id="route"></div>
-    </div>
-
-    <div class="sec pad" id="sec-review">
-      <h2>Ôn tập</h2>
-      <div class="seg" id="rmode"><button data-m="anki" class="on">Thẻ Anki</button><button data-m="fill">Điền từ</button></div>
-      <div class="seg" id="flevel" hidden><button data-l="basic">Cơ bản · điền từ</button><button data-l="adv">Nâng cao</button></div>
-      <div class="seg" id="fsub" hidden><button data-x="adv">Nghe điền câu</button><button data-x="tr">Dịch Việt → Anh</button></div>
-      <div class="seg" id="fscope" hidden><button data-s="wrong">Từ sai</button><button data-s="all">Học cả</button></div>
-      <p class="srs-intro" id="srs-intro"></p>
-      <div class="dsel" id="dsel" hidden></div>
-      <div class="decks" id="decks"></div>
-      <div class="legend" id="srs-legend"><span><b class="c-new">Xanh dương</b> thẻ mới</span><span><b class="c-lrn">Đỏ</b> đang học</span><span><b class="c-rev">Xanh lá</b> đến hạn ôn</span></div>
     </div>
 
     <button class="linkrow pad" id="open-list">Mở danh sách thuật ngữ
@@ -326,6 +348,11 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
       <p class="vhint" id="voice-hint">Chọn giọng nghe êm nhất trên máy của anh rồi bấm Nghe thử.</p>
       <select id="voice-sel" class="vsel"></select>
       <button class="btn sec2" id="voice-test" style="margin-top:12px">Nghe thử</button>
+    </div>
+
+    <div class="sec pad" id="sec-about">
+      <h2>Giới thiệu khóa học</h2>
+      <p id="c-desc">Luyện nói chuyện với bệnh nhân bằng tiếng Anh đơn giản: chào hỏi, hỏi triệu chứng và cơn đau, hỏi tiền sử và thuốc, khám bệnh, giải thích bước tiếp theo và dặn dò. Phù hợp người mới bắt đầu.</p>
     </div>
 
     <div class="tools pad" id="tools">
@@ -383,13 +410,10 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <div class="backdrop" id="backdrop" hidden></div>
 <div class="sheet pad" id="sheet" hidden>
   <div class="grip"></div>
-  <h3>Chọn nội dung học</h3>
-  <p class="sub">Mỗi lượt ưu tiên mục đang học dở và mục chưa mở.</p>
-  <div class="choices" id="choices"></div>
-  <p class="sel-info" id="sel-info"></p>
-  <button class="choice" id="onlynew" style="margin-bottom:14px;width:100%"><span class="cl"><i class="cb"></i>Chỉ học các mục chưa học</span><small id="onlynew-n"></small></button>
-  <div class="seg" id="sizes"><button data-n="10" class="on">10 mục</button><button data-n="20">20 mục</button><button data-n="30">30 mục</button><button data-n="50">50 mục</button><button data-n="all">Tất cả</button></div>
-  <button class="btn" id="go">Bắt đầu</button>
+  <h3>Chọn kiểu điền từ</h3>
+  <p class="sub" id="fs-sub"></p>
+  <div class="choices" id="fchoices"></div>
+  <button class="choice" id="f-onlyw" style="width:100%"><span class="cl"><i class="cb"></i>Chỉ ôn các từ đã làm sai</span><small id="f-onlyw-n"></small></button>
 </div>
 
 <script>
@@ -1386,14 +1410,12 @@ function renderHome(){
   var C=COURSES[COURSE],soon=!!C.soon;
   Array.prototype.forEach.call(document.querySelectorAll('#ctabs button'),function(b){var on=b.getAttribute('data-c')===COURSE;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
   $('c-title').textContent=C.title;$('c-desc').textContent=C.desc;
-  ['sec-course','sec-route','sec-review','open-list','tools','cta-home','sec-voice'].forEach(function(id){$(id).hidden=soon;});
+  ['sec-today','sec-route','open-list','tools','sec-voice','sec-about'].forEach(function(id){$(id).hidden=soon;});
   $('sec-soon').hidden=!soon;
-  if(soon)return;
-  var s=stats();
-  $('t-learned').textContent=s.learned;$('t-learning').textContent=s.learning;
-  $('t-acc').textContent=s.acc+'%';$('t-unopened').textContent=s.unopened;
-  renderRoute();renderDecks();
+  if(soon){$('selbar').hidden=true;return;}
+  renderToday();renderRoute();renderSelbar();
 }
+function renderDecks(){if(!COURSES[COURSE].soon){renderToday();renderRoute();renderSelbar();}}
 
 /* ===== LỘ TRÌNH: đang học đến phần nào ===== */
 function groupLearned(gi){var all=ITEMS.filter(function(it){return it.g===gi;});
@@ -1410,25 +1432,40 @@ function unitGroups(){var out=[],map={};
   for(var gi=0;gi<GROUPS.length;gi++){var k=unitKey(GROUPS[gi]);if(!k)return null;
     if(!map[k]){map[k]={k:k,title:((COURSES[COURSE].units||{})[k])||k,gis:[]};out.push(map[k]);}map[k].gis.push(gi);}
   return out.length?out:null;}
-function routeRow(gi,cg,sub,col){var c=groupLearned(gi),done=c.n>=c.t,cur=gi===cg;
-  return '<div class="rt-row'+(sub?' sub':'')+(cur?' cur':'')+(done?' fin2':'')+'"'+uStripe(col,3)+'><span class="rt-n">'+(done?'✓':(gi+1))+'</span><div class="rt-main"><div class="rt-top2"><span class="rt-name">'+esc(sub?plainName(GROUPS[gi]):GROUPS[gi])+'</span>'+(cur?'<span class="pill">Đang học</span>':'')+'</div>'+
-    '<div class="rt-bar"><i style="width:'+Math.round(100*c.n/c.t)+'%"></i></div></div><span class="rt-cnt">'+c.n+'/'+c.t+'</span></div>';}
+function cbHtml(st){return '<i class="cb'+(st?' '+st:'')+'"></i>';}
+function dueOf(ids){var c=counts(ids,false);return c.l+c.r;}
+function dueTag(ids){var d=dueOf(ids);return d?'<span class="due">'+d+' cần ôn</span>':'';}
+function routeRow(gi,cg,sub,col){var c=groupLearned(gi),done=c.n>=c.t,cur=gi===cg,on=!!SEL[gi];
+  return '<div class="rt-row part'+(sub?' sub':'')+(cur?' cur':'')+(done?' fin2':'')+(on?' sel':'')+'"'+uStripe(col,3)+' data-g="'+gi+'" role="checkbox" aria-checked="'+on+'"><span class="rcb">'+cbHtml(on?'on':'')+'</span><div class="rt-main"><div class="rt-top2"><span class="rt-name">'+esc(sub?plainName(GROUPS[gi]):GROUPS[gi])+'</span>'+(cur?'<span class="pill">Đang học</span>':'')+'</div>'+
+    '<div class="rt-bar"><i style="width:'+Math.round(100*c.n/c.t)+'%"></i></div></div><span class="rt-cnt">'+c.n+'/'+c.t+dueTag(idsOf(gi))+'</span></div>';}
 function renderRoute(){
   var el=$('route');if(!el)return;var cg=curGroup(),html='',ug=unitGroups();
   if(!ug){GROUPS.forEach(function(gn,gi){html+=routeRow(gi,cg,false);});}
   else ug.forEach(function(u){
-    var n=0,t=0;u.gis.forEach(function(gi){var c=groupLearned(gi);n+=c.n;t+=c.t;});
-    var cur=u.gis.indexOf(cg)>-1,done=n>=t,open=!!OPENU['r'+u.k];
-    html+='<div class="rt-row unit'+(cur?' cur':'')+(done?' fin2':'')+(open?' open':'')+'"'+uStripe(uColor(u.k),5)+' data-u="'+u.k+'" role="button" aria-expanded="'+open+'"><span class="rt-n">'+(done?'✓':u.k.slice(1))+'</span><div class="rt-main"><div class="rt-top2"><span class="rt-name">'+esc(u.title)+'</span>'+(cur?'<span class="pill">Đang học</span>':'')+'</div>'+
-      '<div class="rt-bar"><i style="width:'+Math.round(100*n/t)+'%"></i></div></div><span class="rt-cnt">'+n+'/'+t+'</span>'+CHEV+'</div>';
+    var n=0,t=0,sc=0,ids=[];u.gis.forEach(function(gi){var c=groupLearned(gi);n+=c.n;t+=c.t;if(SEL[gi])sc++;ids=ids.concat(idsOf(gi));});
+    var cur=u.gis.indexOf(cg)>-1,done=n>=t,open=!!OPENU['r'+u.k],st=sc===u.gis.length?'on':(sc?'mix':'');
+    html+='<div class="rt-row unit'+(cur?' cur':'')+(done?' fin2':'')+(open?' open':'')+(st==='on'?' sel':'')+'"'+uStripe(uColor(u.k),5)+' data-u="'+u.k+'" role="button" aria-expanded="'+open+'"><span class="rcb" data-cu="'+u.k+'" role="checkbox" aria-checked="'+(st==='on')+'" aria-label="Chọn cả Unit">'+cbHtml(st)+'</span><div class="rt-main"><div class="rt-top2"><span class="rt-name">'+esc(u.title)+'</span>'+(cur?'<span class="pill">Đang học</span>':'')+'</div>'+
+      '<div class="rt-bar"><i style="width:'+Math.round(100*n/t)+'%"></i></div></div><span class="rt-cnt">'+n+'/'+t+dueTag(ids)+'</span>'+CHEV+'</div>';
     if(open)u.gis.forEach(function(gi){html+=routeRow(gi,cg,true,uColor(u.k));});
   });
   el.innerHTML=html;
-  if(cg<0)$('route-now').textContent='Anh đã học xong cả '+GROUPS.length+' phần. Chuyển sang ôn tập để giữ trí nhớ.';
-  else{var c=groupLearned(cg);$('route-now').textContent='Đang học: Phần '+(cg+1)+' trong '+GROUPS.length+' — '+GROUPS[cg]+' ('+c.n+'/'+c.t+' mục đã học). Mỗi phần xong khi cả '+c.t+' mục ở mức "Đã học".';}
+  var all=GROUPS.length>0&&GROUPS.every(function(g,gi){return SEL[gi];});
+  $('sel-all').textContent=all?'Bỏ chọn tất cả':'Chọn tất cả';
 }
-$('route').addEventListener('click',function(e){var r=e.target.closest('.rt-row.unit');if(!r)return;
-  var k='r'+r.getAttribute('data-u');OPENU[k]=!OPENU[k];renderRoute();});
+function keepPos(q,fn){var a=document.querySelector(q),y=a?a.getBoundingClientRect().top:null;fn();
+  if(y!==null){var b=document.querySelector(q);if(b){var d=b.getBoundingClientRect().top-y;if(Math.abs(d)>1)window.scrollBy(0,d);}}}
+$('route').addEventListener('click',function(e){
+  var r=e.target.closest('.rt-row');if(!r)return;var cu=e.target.closest('[data-cu]');
+  var q=r.hasAttribute('data-u')?'.rt-row[data-u="'+r.getAttribute('data-u')+'"]':'.rt-row[data-g="'+r.getAttribute('data-g')+'"]';
+  keepPos(q,function(){
+    if(cu){var u=(unitGroups()||[]).filter(function(z){return z.k===cu.getAttribute('data-cu');})[0];
+      if(u){var all=u.gis.every(function(gi){return SEL[gi];});u.gis.forEach(function(gi){if(all)delete SEL[gi];else SEL[gi]=true;});}}
+    else if(r.hasAttribute('data-u')){var k='r'+r.getAttribute('data-u');OPENU[k]=!OPENU[k];}
+    else{var g=parseInt(r.getAttribute('data-g'),10);if(SEL[g])delete SEL[g];else SEL[g]=true;}
+    renderRoute();renderSelbar();});});
+$('sel-all').addEventListener('click',function(){keepPos('#sec-route .rhead',function(){
+  var all=GROUPS.every(function(g,gi){return SEL[gi];});SEL={};if(!all)GROUPS.forEach(function(g,gi){SEL[gi]=true;});
+  renderRoute();renderSelbar();});});
 
 /* ===== DANH SÁCH THUẬT NGỮ ===== */
 function renderList(q){
@@ -1471,44 +1508,67 @@ var SEL={},OPENS={},ONLYNEW=false;
 function selKeys(){return Object.keys(SEL).map(Number);}
 function grpCount(gi){var all=ITEMS.filter(function(it){return it.g===gi;});
   return {d:all.filter(function(it){return sOf(it.id)===2;}).length,t:all.length};}
-function choicePart(gi,sub,col){var c=grpCount(gi);
-  return '<button class="choice'+(SEL[gi]?' on':'')+(sub?' sub':'')+'"'+uStripe(col,3)+' data-g="'+gi+'"><span class="cl"><i class="cb"></i>'+esc(sub?plainName(GROUPS[gi]):GROUPS[gi])+'</span><small>'+c.d+'/'+c.t+'</small></button>';}
-function renderChoices(){
-  var ks=selKeys(),s=stats(),ug=unitGroups();
-  var html='<button class="choice'+(!ks.length?' on':'')+'" data-a="all"><span class="cl"><i class="cb"></i>Tất cả các nhóm</span><small>'+s.learned+'/'+ITEMS.length+' đã học</small></button>';
-  if(!ug)GROUPS.forEach(function(gn,gi){html+=choicePart(gi,false);});
-  else ug.forEach(function(u){
-    var n=0,d=0,t=0;u.gis.forEach(function(gi){if(SEL[gi])n++;var c=grpCount(gi);d+=c.d;t+=c.t;});
-    var all=n===u.gis.length,some=n>0&&!all,open=!!OPENS[u.k];
-    html+='<div class="choice urow'+(all?' on':'')+(some?' mix':'')+(open?' open':'')+'"'+uStripe(uColor(u.k),5)+' data-u="'+u.k+'" role="button"><span class="cl"><i class="cb"></i>'+esc(u.title)+'</span><small>'+(n?n+' phần · ':'')+d+'/'+t+'</small><span class="cx" data-x="'+u.k+'" aria-label="Mở danh sách phần">'+CHEV+'</span></div>';
-    if(open)u.gis.forEach(function(gi){html+=choicePart(gi,true,uColor(u.k));});
-  });
-  $('choices').innerHTML=html;
-  var base=ks.length?ITEMS.filter(function(it){return SEL[it.g];}):ITEMS;
-  var nNew=base.filter(function(it){return sOf(it.id)===0;}).length,cnt=ONLYNEW?nNew:base.length;
-  $('onlynew').classList.toggle('on',ONLYNEW);$('onlynew-n').textContent=nNew+' mục';
-  $('sel-info').textContent=(ks.length?('Đã chọn '+ks.length+' phần, '+base.length+' mục. Các phần được trộn lẫn khi học.'):('Chưa chọn phần nào nên sẽ học tất cả '+base.length+' mục. Chọn nhiều phần để trộn.'))+(ONLYNEW?(cnt?' Sẽ học cả '+cnt+' mục chưa học trong một lượt.':' Không còn mục nào chưa học trong phần đã chọn.'):'');
-  $('go').disabled=!cnt;$('sizes').hidden=ONLYNEW;
-}
-function openSheet(){renderChoices();backdrop.hidden=false;sheet.hidden=false;
+function openSheet(){backdrop.hidden=false;sheet.hidden=false;
   requestAnimationFrame(function(){backdrop.classList.add('show');sheet.classList.add('show');});}
 function closeSheet(){backdrop.classList.remove('show');sheet.classList.remove('show');
   setTimeout(function(){backdrop.hidden=true;sheet.hidden=true;},300);}
-$('start').addEventListener('click',openSheet);
 backdrop.addEventListener('click',closeSheet);
-$('choices').addEventListener('click',function(e){var b=e.target.closest('.choice');if(!b)return;
-  var x=e.target.closest('[data-x]');
-  if(x){var k=x.getAttribute('data-x');OPENS[k]=!OPENS[k];}
-  else if(b.hasAttribute('data-a')){SEL={};}
-  else if(b.hasAttribute('data-u')){var ug=unitGroups()||[],u=ug.filter(function(z){return z.k===b.getAttribute('data-u');})[0];
-    if(u){var all=u.gis.every(function(gi){return SEL[gi];});u.gis.forEach(function(gi){if(all)delete SEL[gi];else SEL[gi]=true;});}}
-  else{var g=parseInt(b.getAttribute('data-g'),10);if(SEL[g])delete SEL[g];else SEL[g]=true;}
-  renderChoices();});
-$('onlynew').addEventListener('click',function(){ONLYNEW=!ONLYNEW;renderChoices();});
-$('sizes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  size=b.getAttribute('data-n')==='all'?'all':parseInt(b.getAttribute('data-n'),10);
-  Array.prototype.forEach.call($('sizes').children,function(x){x.classList.toggle('on',x===b);});});
-$('go').addEventListener('click',function(){closeSheet();var ks=selKeys();startSession(ks.length?ks:'all',ONLYNEW?'all':size,ONLYNEW);});
+
+/* ===== THANH HÀNH ĐỘNG & TÙY CHỌN ===== */
+var OPT={size:'all',redo:false,known:false},OPTOPEN=false;
+try{var o0=JSON.parse(localStorage.getItem('gtbn_opt')||'{}')||{};if(o0.size==='all'||o0.size===10||o0.size===20)OPT.size=o0.size;OPT.redo=!!o0.redo;OPT.known=!!o0.known;}catch(e){}
+function optSave(){try{localStorage.setItem('gtbn_opt',JSON.stringify(OPT));}catch(e){}}
+function selItems(){return ITEMS.filter(function(it){return SEL[it.g];});}
+function renderSelbar(){
+  var ks=selKeys(),bar=$('selbar');
+  if(!ks.length||COURSES[COURSE].soon){bar.hidden=true;return;}
+  var it=selItems(),nl=it.filter(function(x){return sOf(x.id)<2;}).length,d=dueOf(it.map(function(x){return x.id;}));
+  $('sb-info').textContent='Đã chọn '+ks.length+' phần · '+it.length+' mục · '+nl+' chưa học'+(d?' · '+d+' thẻ cần ôn':'');
+  $('sb-optsum').textContent='· '+(OPT.size==='all'?'học hết':'mỗi lượt '+OPT.size)+(OPT.redo?', gồm mục đã học':' mục chưa học')+(OPT.known?' · Anki gồm thẻ đã thuộc':'');
+  $('sb-opts').hidden=!OPTOPEN;$('sb-opt').setAttribute('aria-expanded',OPTOPEN);
+  Array.prototype.forEach.call($('o-size').children,function(b){var n=b.getAttribute('data-n');b.classList.toggle('on',String(OPT.size)===n);});
+  $('o-redo').firstChild.classList.toggle('on',OPT.redo);$('o-known').firstChild.classList.toggle('on',OPT.known);
+  bar.hidden=false;
+}
+function doLearn(){var ks=selKeys();if(!ks.length)return;var it=selItems(),nl=it.filter(function(x){return sOf(x.id)<2;}).length,n;
+  if(OPT.redo||!nl)n=OPT.size==='all'?it.length:Math.min(OPT.size,it.length);
+  else n=OPT.size==='all'?nl:Math.min(OPT.size,nl);
+  startSession(ks,n,false);}
+function doNext(){var cg=curGroup();if(cg<0){startSession('all',10,false);return;}
+  var left=ITEMS.filter(function(it){return it.g===cg&&sOf(it.id)<2;}).length;startSession([cg],Math.min(10,left),false);}
+function unitName(gn){var k=unitKey(gn);return k?('Unit '+k.slice(1)+' · '+plainName(gn)):gn;}
+function renderToday(){
+  var s=stats(),cg=curGroup();
+  $('today-stat').textContent='Đã học '+s.learned+'/'+ITEMS.length+' mục · đang học '+s.learning+(s.acc?' · độ chính xác '+s.acc+'%':'');
+  if(cg<0)$('go-next-s').textContent='Đã học hết các phần. Bấm để ôn lại 10 mục bất kỳ.';
+  else{var left=ITEMS.filter(function(it){return it.g===cg&&sOf(it.id)<2;}).length;
+    $('go-next-s').textContent=unitName(GROUPS[cg])+' · '+Math.min(10,left)+' mục tiếp theo';}
+  var c=counts(idsOf('all'),OPT.known),due=c.l+c.r;
+  $('go-due').disabled=!due;
+  $('go-due-s').textContent=due?(due+' thẻ đến hạn hôm nay'):'Chưa có thẻ đến hạn. Muốn bắt đầu thẻ mới, chọn phần bên dưới rồi bấm Thẻ Anki.';
+}
+$('go-next').addEventListener('click',doNext);
+$('go-due').addEventListener('click',function(){startReview('all',OPT.known,true);});
+$('sb-clr').addEventListener('click',function(){SEL={};renderRoute();renderSelbar();});
+$('sb-opt').addEventListener('click',function(){OPTOPEN=!OPTOPEN;renderSelbar();});
+$('o-size').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var n=b.getAttribute('data-n');OPT.size=n==='all'?'all':parseInt(n,10);optSave();renderSelbar();});
+$('o-redo').addEventListener('click',function(){OPT.redo=!OPT.redo;optSave();renderSelbar();});
+$('o-known').addEventListener('click',function(){OPT.known=!OPT.known;optSave();renderSelbar();renderToday();});
+$('selbar').addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.getAttribute('data-act');
+  if(a==='learn')doLearn();else if(a==='anki')startReview(selKeys(),OPT.known);else{renderFillSheet();openSheet();}});
+
+/* ===== CHỌN KIỂU ĐIỀN TỪ ===== */
+var FL=[['basic','Điền từ khuyết','Câu có một chỗ trống, gõ từ còn thiếu.'],['adv','Nghe rồi gõ cả câu','Nghe câu tiếng Anh, gõ lại cả câu.'],['tr','Dịch Việt → Anh','Đọc câu tiếng Việt, gõ câu tiếng Anh.']];
+function renderFillSheet(){var ids=selItems().map(function(x){return x.id;}),keep=FLEVEL,h='',tw=0;
+  FL.forEach(function(f){FLEVEL=f[0];var w=fcounts(ids).w;tw+=w;
+    h+='<button class="choice fopt'+(keep===f[0]?' on':'')+'" data-l="'+f[0]+'"><span class="cl"><b>'+f[1]+'</b><em>'+f[2]+'</em></span><small>'+(w?w+' từ sai':'')+'</small></button>';});
+  FLEVEL=keep;$('fchoices').innerHTML=h;
+  $('f-onlyw').classList.toggle('on',FSCOPE==='wrong');$('f-onlyw-n').textContent=tw?'':'chưa có từ sai';
+  $('fs-sub').textContent='Áp dụng cho '+selKeys().length+' phần đã chọn ('+ids.length+' mục). Bấm một kiểu để bắt đầu.';}
+$('fchoices').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;var l=b.getAttribute('data-l');
+  FLEVEL=l;if(l!=='basic')FSUB=l;try{localStorage.setItem('gtbn_flevel',FLEVEL);localStorage.setItem('gtbn_fsub',FSUB);}catch(x){}
+  closeSheet();startFill(selKeys());});
+$('f-onlyw').addEventListener('click',function(){FSCOPE=FSCOPE==='wrong'?'all':'wrong';try{localStorage.setItem('gtbn_fscope',FSCOPE);}catch(x){}renderFillSheet();});
 
 /* ===== PHIÊN HỌC ===== */
 var S=null;
@@ -1624,7 +1684,7 @@ function finish(){
     '<div class="tile"><span class="l">Tổng đã học</span><span class="v">'+st2.learned+'/'+ITEMS.length+'</span></div></div>'+
     '<div class="btnrow" style="margin-top:6px"><button class="btn sec2" id="sum-home">Về trang chính</button><button class="btn" id="sum-more">Học tiếp</button></div>';
   $('sum-home').onclick=function(){S=null;renderHome();show('home');};
-  $('sum-more').onclick=function(){S=null;renderHome();show('home');openSheet();};
+  $('sum-more').onclick=function(){S=null;if(selKeys().length)doLearn();else doNext();if(!S){renderHome();show('home');}};
   $('s-cta').hidden=true;show('summary');
 }
 
@@ -1699,71 +1759,6 @@ function fcnt(id){var x=fillst[sk(id)];return (x&&x.s)||0;}
 function fcounts(ids){var w=0,k=0;ids.forEach(function(id){if(isWeak(id))w++;if(isKnown(id))k++;});return {w:w,k:k};}
 var DSEL={};
 function dKeys(){return Object.keys(DSEL).map(Number).sort(function(a,b){return a-b;});}
-function deckRow(gi,cntFn,sub,col){return '<button class="deck'+(sub?' sub':'')+'"'+uStripe(col,3)+' data-g="'+gi+'"><span class="dcb" data-c="'+gi+'" aria-label="Chọn phần này"><i class="cb'+(DSEL[gi]?' on':'')+'"></i></span><span class="dn">'+esc(sub?plainName(GROUPS[gi]):GROUPS[gi])+(gi===curGroup()?'<em class="cur">đang học</em>':'')+'</span><span class="cnt">'+cntFn(idsOf(gi))+'</span></button>';}
-function deckGroups(cntFn){
-  var ug=unitGroups(),h='';
-  if(!ug){GROUPS.forEach(function(gn,gi){h+=deckRow(gi,cntFn,false);});return h;}
-  var cg=curGroup();
-  ug.forEach(function(u){var ids=[],n=0;u.gis.forEach(function(gi){ids=ids.concat(idsOf(gi));if(DSEL[gi])n++;});var open=!!OPENU['d'+u.k];
-    var st=n===u.gis.length?' on':(n>0?' mix':'');
-    h+='<button class="deck unit'+(open?' open':'')+'"'+uStripe(uColor(u.k),5)+' data-u="'+u.k+'" aria-expanded="'+open+'"><span class="dcb" data-cu="'+u.k+'" aria-label="Chọn cả Unit"><i class="cb'+st+'"></i></span><span class="dn">'+esc(u.title)+(u.gis.indexOf(cg)>-1?'<em class="cur">đang học</em>':'')+'</span><span class="cnt">'+cntFn(ids)+'</span>'+CHEV+'</button>';
-    if(open)u.gis.forEach(function(gi){h+=deckRow(gi,cntFn,true,uColor(u.k));});});
-  return h;}
-function renderDsel(){
-  var ks=dKeys(),el=$('dsel');if(!el)return;
-  if(!ks.length){el.hidden=true;return;}
-  var n=ITEMS.filter(function(it){return DSEL[it.g];}).length;
-  el.innerHTML='<span>Đã chọn '+ks.length+' phần, '+n+' mục</span><button class="btn" id="dsel-go">'+(RMODE==='fill'?'Điền từ':'Ôn')+' các phần đã chọn</button><button class="txtbtn" id="dsel-clr">Bỏ chọn</button>';
-  el.hidden=false;}
-function renderDecks(){
-  var el=$('decks');if(!el)return;
-  Array.prototype.forEach.call(document.querySelectorAll('#rmode button'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===RMODE);});
-  Array.prototype.forEach.call(document.querySelectorAll('#fscope button'),function(b){b.classList.toggle('on',b.getAttribute('data-s')===FSCOPE);});
-  Array.prototype.forEach.call(document.querySelectorAll('#flevel button'),function(b){b.classList.toggle('on',(b.getAttribute('data-l')==='basic')===(FLEVEL==='basic'));});
-  Array.prototype.forEach.call(document.querySelectorAll('#fsub button'),function(b){b.classList.toggle('on',b.getAttribute('data-x')===FLEVEL);});
-  $('fscope').hidden=(RMODE!=='fill');$('flevel').hidden=(RMODE!=='fill');$('fsub').hidden=(RMODE!=='fill'||FLEVEL==='basic');
-  var html='';
-  if(RMODE==='fill'){
-    $('srs-intro').textContent=(FLEVEL==='adv'?'Nâng cao · nghe điền câu: nghe câu tiếng Anh rồi gõ lại cả câu. Chỉ cần đúng từ, không cần viết hoa đầu câu hay gõ dấu câu. ':FLEVEL==='tr'?'Nâng cao · dịch Việt sang Anh: đọc câu tiếng Việt rồi gõ câu tiếng Anh. Không cần viết hoa hay dấu câu. Nếu câu của anh khác bản mẫu nhưng vẫn đúng nghĩa, bấm "Câu của tôi cũng đúng". ':'')+(FSCOPE==='wrong'
-      ?'Chỉ ôn những từ anh đã làm sai. Một từ rời khỏi danh sách sai khi anh điền đúng 3 lần liên tiếp (không dùng gợi ý). Từ đã tick "Đã thuộc" sẽ không bị hỏi lại.'
-      :'Học cả: hỏi toàn bộ các mục của phần, kể cả mục đã tick "Đã thuộc". Mục làm sai sẽ tự vào danh sách "Từ sai" để ôn riêng.');
-    $('srs-legend').innerHTML='<span><b class="c-lrn">Số đỏ</b> từ đang sai</span><span><b class="c-rev">Số xanh</b> từ đã tick Đã thuộc</span>';
-    html+=deckGroups(function(ids){var c=fcounts(ids);return cnum(c.w,'c-lrn')+cnum(c.k,'c-rev');});
-    var ac=fcounts(idsOf('all'));
-    html+='<button class="deck all" data-g="all"><span class="dn">'+(FSCOPE==='wrong'?'Tất cả từ sai của mọi phần':'20 mục yếu nhất từ mọi phần')+'</span><span class="cnt">'+cnum(ac.w,'c-lrn')+cnum(ac.k,'c-rev')+'</span></button>';
-  }else{
-    $('srs-intro').textContent='Xem mặt trước, tự nhớ, bấm hiện đáp án rồi tự chấm. Thẻ nhớ kém sẽ quay lại sớm, thẻ nhớ tốt được giãn ra nhiều ngày sau.';
-    $('srs-legend').innerHTML='<span><b class="c-new">Xanh dương</b> thẻ mới</span><span><b class="c-lrn">Đỏ</b> đang học</span><span><b class="c-rev">Xanh lá</b> đến hạn ôn</span><span><b class="c-kn">Xám</b> đã thuộc, không ôn lại</span>';
-    html+=deckGroups(function(ids){var c=counts(ids);return cnum(c.n,'c-new')+cnum(c.l,'c-lrn')+cnum(c.r,'c-rev')+cnum(c.k,'c-kn');});
-    var a=counts(idsOf('all'));
-    html+='<button class="deck all" data-g="all"><span class="dn">Ôn tất cả các phần</span><span class="cnt">'+cnum(a.n,'c-new')+cnum(a.l,'c-lrn')+cnum(a.r,'c-rev')+cnum(a.k,'c-kn')+'</span></button>';
-  }
-  el.innerHTML=html;
-  renderDsel();
-}
-$('flevel').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  FLEVEL=b.getAttribute('data-l')==='basic'?'basic':FSUB;try{localStorage.setItem('gtbn_flevel',FLEVEL);}catch(x){}renderDecks();});
-$('fsub').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  FSUB=b.getAttribute('data-x')==='tr'?'tr':'adv';FLEVEL=FSUB;try{localStorage.setItem('gtbn_fsub',FSUB);localStorage.setItem('gtbn_flevel',FLEVEL);}catch(x){}renderDecks();});
-$('fscope').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  FSCOPE=b.getAttribute('data-s')==='wrong'?'wrong':'all';try{localStorage.setItem('gtbn_fscope',FSCOPE);}catch(x){}renderDecks();});
-$('rmode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  RMODE=b.getAttribute('data-m')==='fill'?'fill':'anki';try{localStorage.setItem('gtbn_rmode',RMODE);}catch(x){}renderDecks();});
-$('dsel').addEventListener('click',function(e){
-  if(e.target.id==='dsel-clr'){DSEL={};renderDecks();return;}
-  if(e.target.id==='dsel-go'){var ks=dKeys();if(!ks.length)return;if(RMODE==='fill')startFill(ks);else startReview(ks);}});
-$('decks').addEventListener('click',function(e){
-  var cb=e.target.closest('.dcb');
-  if(cb){var cu=cb.getAttribute('data-cu');
-    if(cu){var u=(unitGroups()||[]).filter(function(z){return z.k===cu;})[0];
-      if(u){var all=u.gis.every(function(gi){return DSEL[gi];});u.gis.forEach(function(gi){if(all)delete DSEL[gi];else DSEL[gi]=true;});}}
-    else{var g0=parseInt(cb.getAttribute('data-c'),10);if(DSEL[g0])delete DSEL[g0];else DSEL[g0]=true;}
-    renderDecks();return;}
-  var b=e.target.closest('.deck');if(!b)return;
-  var uk=b.getAttribute('data-u');if(uk){OPENU['d'+uk]=!OPENU['d'+uk];renderDecks();return;}
-  var g=b.getAttribute('data-g');g=(g==='all'?'all':parseInt(g,10));
-  if(RMODE==='fill')startFill(g);else startReview(g);});
-
 function fmtIvl(ms){
   if(ms<60*MIN)return Math.max(1,Math.round(ms/MIN))+' phút';
   if(ms<DAY*0.9)return Math.round(ms/(60*MIN))+' giờ';
@@ -1798,9 +1793,10 @@ function schedule(c0,g,now){
 }
 
 var R=null;
-function startReview(g,inc){
+function startReview(g,inc,noNew){
   var ids=idsOf(g),nk=ids.filter(isK).length;
-  $('rv-title').textContent=(g==='all'?'Ôn tất cả các phần':Array.isArray(g)?('Ôn '+g.length+' phần đã chọn'):GROUPS[g]);
+  if(noNew)ids=ids.filter(function(id){return card(id).q!=='new';});
+  $('rv-title').textContent=noNew?'Ôn thẻ đến hạn':(g==='all'?'Ôn tất cả các phần':Array.isArray(g)?('Ôn '+g.length+' phần đã chọn'):GROUPS[g]);
   if(g==='all'&&inc===undefined&&nk){
     R=null;show('review');
     $('rv-body').innerHTML='<div class="rdone"><h2>Ôn cả các thẻ đã thuộc?</h2><p>Có '+nk+' thẻ anh đã đánh dấu Đã thuộc. Bình thường các thẻ này không được hỏi lại.</p></div>';
